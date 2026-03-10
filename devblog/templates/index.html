@@ -1,0 +1,54 @@
+CF{% extends "base.html" %}
+{% block title %}DevBlog — Home{% endblock %}
+
+{% block content %}
+<div class="blog-layout">
+    <!-- Posts -->
+    <div class="posts-col">
+        <div class="posts-header">
+            <h2>{% if search %}Results for "{{ search }}"{% elif active_cat %}{{ active_cat }}{% else %}All Posts{% endif %}
+            <span class="post-count">({{ posts|length }})</span></h2>
+        </div>
+
+        {% if posts %}
+            {% for post in posts %}
+            <div class="post-card">
+                <div class="post-meta">
+                    <span class="cat-badge">{{ post.category }}</span>
+                    <span class="post-date">{{ post.created[:10] }}</span>
+                    <span class="post-views">👁 {{ post.views }}</span>
+                </div>
+                <h3><a href="/post/{{ post.slug }}">{{ post.title }}</a></h3>
+                <p class="post-excerpt">{{ post.content[:150] }}{% if post.content|length > 150 %}...{% endif %}</p>
+                <div class="post-actions">
+                    <a href="/post/{{ post.slug }}" class="read-more">Read more →</a>
+                    <div class="admin-actions">
+                        <a href="/edit/{{ post.id }}">✏️ Edit</a>
+                        <a href="/delete/{{ post.id }}" onclick="return confirm('Delete this post?')">🗑 Delete</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                No posts yet. <a href="/new">Write your first post!</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-card">
+            <h4>Categories</h4>
+            <a href="/" class="cat-link {% if not active_cat %}active{% endif %}">All ({{ total }})</a>
+            {% for cat in categories %}
+            <a href="/?category={{ cat }}" class="cat-link {% if active_cat == cat %}active{% endif %}">{{ cat }}</a>
+            {% endfor %}
+        </div>
+        <div class="sidebar-card">
+            <h4>Quick Stats</h4>
+            <p class="stat-line">📝 {{ total }} posts</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

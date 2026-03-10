@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — DevBlog{% endblock %}
+
+{% block content %}
+<article class="article">
+    <div class="article-header">
+        <span class="cat-badge">{{ post.category }}</span>
+        <h1>{{ post.title }}</h1>
+        <div class="article-meta">
+            <span>📅 {{ post.created[:10] }}</span>
+            {% if post.updated %}<span>✏️ Updated {{ post.updated[:10] }}</span>{% endif %}
+            <span>👁 {{ post.views }} views</span>
+        </div>
+    </div>
+    <div class="article-body">{{ content|safe }}</div>
+    <div class="article-footer">
+        <a href="/" class="btn-back">← Back to posts</a>
+        <div class="article-actions">
+            <a href="/edit/{{ post.id }}" class="btn btn-sm">✏️ Edit</a>
+            <a href="/delete/{{ post.id }}" class="btn btn-sm btn-danger"
+               onclick="return confirm('Delete this post?')">🗑 Delete</a>
+        </div>
+    </div>
+</article>
+{% endblock %}
